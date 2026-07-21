@@ -1,6 +1,6 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import useGlobalReducer from "../hooks/useGlobalReducer";
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 
 export const CreateContact = () => {
@@ -12,8 +12,12 @@ export const CreateContact = () => {
     const [phone, setPhone] = useState("")
     const navigate = useNavigate()
 
+    const getBackToContacts = () => {
+        navigate('/')
+    }
+
     const addData = () => {
-        
+
         fetch('https://playground.4geeks.com/contact/agendas/mario_ramirez/contacts', {
             method: "POST",
             body: JSON.stringify({
@@ -48,24 +52,22 @@ export const CreateContact = () => {
         <div className="container mt-5">
             <div className="mb-3">
                 <label for="formGroupExampleInput" className="form-label">Full Name</label>
-                <input type="text" className="form-control" id="formGroupExampleInput" placeholder="Full Name" onChange={event=>setName(event.target.value)}/>
+                <input type="text" className="form-control" id="formGroupExampleInput" placeholder="Full Name" onChange={event => setName(event.target.value)} />
             </div>
             <div class="mb-3">
                 <label for="formGroupExampleInput2" className="form-label">Email</label>
-                <input type="text" className="form-control" id="formGroupExampleInput2" placeholder="Enter Email" onChange={event=>setEmail(event.target.value)}/>
+                <input type="text" className="form-control" id="formGroupExampleInput2" placeholder="Enter Email" onChange={event => setEmail(event.target.value)} />
             </div>
             <div class="mb-3">
                 <label for="formGroupExampleInput3" className="form-label">Phone</label>
-                <input type="text" className="form-control" id="formGroupExampleInput3" placeholder="Enter Phone" onChange={event=>setPhone(event.target.value)}/>
+                <input type="text" className="form-control" id="formGroupExampleInput3" placeholder="Enter Phone" onChange={event => setPhone(event.target.value)} />
             </div>
             <div class="mb-3">
                 <label for="formGroupExampleInput4" className="form-label">Address</label>
-                <input type="text" className="form-control" id="formGroupExampleInput4" placeholder="Enter Address" onChange={event=>setAddress(event.target.value)}/>
+                <input type="text" className="form-control" id="formGroupExampleInput4" placeholder="Enter Address" onChange={event => setAddress(event.target.value)} />
             </div>
-            <button type="button" className="btn btn-primary m-3" onClick={()=>addData()}>Save</button>
-            <Link to="https://turbo-bassoon-97v4xv6w9g9x2vqw-3000.app.github.dev/">
-                   <button type="button" className="btn btn-warning m-3">Get Back to Contacts</button>
-            </Link>
+            <button type="button" className="btn btn-primary m-3" onClick={() => addData()}>Save</button>
+            <button type="button" className="btn btn-warning m-3" onClick={getBackToContacts}>Get Back to Contacts</button>
         </div>
     )
 }

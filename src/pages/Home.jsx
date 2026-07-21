@@ -83,7 +83,7 @@ export const Home = () => {
 								</div>
 							</div>
 							<div className="col-2">
-								<Link to={`https://turbo-bassoon-97v4xv6w9g9x2vqw-3000.app.github.dev/UpdateContact/${datosMapeoLista.id}`}>
+								<Link to={`/UpdateContact/${datosMapeoLista.id}`}>
 									<i class="fa-solid fa-pen-to-square m-3"></i>
 								</Link>
 								

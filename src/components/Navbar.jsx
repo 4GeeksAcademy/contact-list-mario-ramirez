@@ -9,7 +9,7 @@ export const Navbar = () => {
 					<span className="navbar-brand mb-0 h1"></span>
 				</Link>
 				<div className="ml-auto">
-					<Link to="https://turbo-bassoon-97v4xv6w9g9x2vqw-3000.app.github.dev/CreateContact">
+					<Link to="/CreateContact">
 						<button className="btn btn-primary">Add new contact</button>
 					</Link>
 				</div>
